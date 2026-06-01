@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>To My Sweetest Partner 🌸</title>
+    <style>
+        /* Modern Reset & Mobile Optimization */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe3e3 0%, #fff0f5 100%);
+            height: 100vh;
+            height: -webkit-fill-available; /* Fixed mobile viewport bug */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        html {
+            height: -webkit-fill-available;
+        }
+
+        /* Glassmorphism Presentation Card */
+        .proposal-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        /* Cherry Blossom / Flower Icon styling */
+        .flower-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Typography Hierarchy matching your layout */
+        h1 {
+            color: #b71c1c;
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        .subtitle {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        /* Quote Box Block */
+        .quote-box {
+            background: #fff0f3;
+            border-left: 4px solid #ff4d6d;
+            padding: 15px;
+            border-radius: 4px 12px 12px 4px;
+            margin-bottom: 35px;
+            color: #5c0616;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        /* Layout Container for Buttons */
+        .action-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-height: 130px;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Button Core Styles */
+        button {
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 85%;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        /* Primary Target Button */
+        #acceptBtn {
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+            z-index: 2;
+        }
+        #acceptBtn:active {
+            transform: scale(0.95);
+        }
+
+        /* Evasive Target Button */
+        #declineBtn {
+            background-color: #e2e8f0;
+            color: #718096;
+            position: absolute;
+            bottom: 5px;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Subtle Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="proposal-card" id="interactiveCard">
+        <div class="flower-icon">🌸</div>
+        
+        <h1 id="mainHeading">To My Sweetest Partner</h1>
+        <p class="subtitle" id="subtext">Before you answer, I wanted to remind you of just one little thing...</p>
+        
+        <div class="quote-box" id="quoteText">
+            "I love how your smile completely brightens up my worst days."
+        </div>
+        
+        <div class="action-container" id="btnWrapper">
+            <button id="acceptBtn" onclick="triggerCelebration()">Will You Be Mine Forever?</button>
+            <button id="declineBtn" 
+                    onmouseover="evadeCursor()" 
+                    ontouchstart="evadeCursor(event)" 
+                    onclick="evadeCursor(event)">No, thank you</button>
+        </div>
+    </main>
+
+    <script>
+        const prompts = [
+            "Are you completely sure? 👀",
+            "Give it one more thought! ✨",
+            "The universe says yes! ❤️",
+            "Error: Choice unavailable 🤭"
+        ];
+        let step = 0;
+
+        function evadeCursor(e) {
+            // Stop touch devices from zooming, scrolling, or clicking accidentally
+            if (e) {
+                e.preventDefault();
+            }
+
+            const declineBtn = document.getElementById('declineBtn');
+            const wrapper = document.getElementById('btnWrapper');
+            
+            // Limit boundaries specifically to the active interactive button area
+            const wrapperBounds = wrapper.getBoundingClientRect();
+            const btnBounds = declineBtn.getBoundingClientRect();
+            
+            // Calculate safety safezones
+            const maxX = wrapperBounds.width - btnBounds.width;
+            const maxY = wrapperBounds.height - btnBounds.height;
+            
+            // Generate valid localized relative coordinates
+            const randomX = Math.floor(Math.random() * (maxX + 1));
+            const randomY = Math.floor(Math.random() * (maxY + 1));
+            
+            // Shift styling mechanics over to layout absolute position maps
+            declineBtn.style.bottom = 'auto';
+            declineBtn.style.left = randomX + 'px';
+            declineBtn.style.top = randomY + 'px';
+            declineBtn.style.width = 'auto';
+            declineBtn.style.padding = '10px 25px';
+
+            // Cycle text context headers dynamically 
+            if (step < prompts.length) {
+                document.getElementById('subtext').innerText = prompts[step];
+                step++;
+            }
+        }
+
+        function triggerCelebration() {
+            document.getElementById('interactiveCard').innerHTML = `
+                <div class="flower-icon" style="font-size: 65px;">💖🌸🎉</div>
+                <h1 style="color: #ff4d6d; margin-top: 10px; font-size: 2.3rem;">FOREVER YES!</h1>
+                <div class="quote-box" style="margin-top: 20px; font-style: normal; border-left-color: #ffb6c1;">
+                    You've made me the absolute happiest person alive! I can't wait for our future together. 💍✨
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
